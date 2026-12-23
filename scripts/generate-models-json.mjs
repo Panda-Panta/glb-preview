@@ -26,6 +26,11 @@ function walk(dir, relBase = "") {
   return results;
 }
 
-const models = walk(modelsDir).sort((a, b) => a.path.localeCompare(b.path, "zh-CN"));
+// The viewer opens the first entry when no explicit model is selected.
+const defaultModelPath = "models/Femme Soule - Rigged.glb";
+const models = walk(modelsDir).sort((a, b) => (
+  Number(b.path === defaultModelPath) - Number(a.path === defaultModelPath)
+  || a.path.localeCompare(b.path, "zh-CN")
+));
 fs.writeFileSync(outputFile, JSON.stringify(models, null, 2) + "\n", "utf8");
 console.log(`Generated models.json with ${models.length} model(s).`);
